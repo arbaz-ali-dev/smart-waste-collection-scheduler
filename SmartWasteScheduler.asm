@@ -284,6 +284,7 @@ ADD_NAME_DONE:
     MOV AH, 09H
     INT 21H
     CALL READ_NUM            ; AX = pending days
+    MOV CX, AX               ; save pending days in CX (AX is reused below)
 
     ; Store in parallel arrays at index = AREA_COUNT
     MOV AL, AREA_COUNT
@@ -291,7 +292,7 @@ ADD_NAME_DONE:
     SHL AX, 1                ; AX = COUNT * 2 (word index)
     MOV SI, AX
     MOV WASTE_QTY[SI], DX
-    MOV PENDING_DAYS[SI], AX
+    MOV PENDING_DAYS[SI], CX
 
     ; STATUS[COUNT] = 0 (Pending)
     MOV AL, AREA_COUNT
